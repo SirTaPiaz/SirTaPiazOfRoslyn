@@ -7,6 +7,7 @@
         <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
         <DevelopmentDependency>true</DevelopmentDependency>
         <NoWarn>$(NoWarn);NU5128</NoWarn>
+        <DefaultItemExcludes>$(DefaultItemExcludes);bin/**;obj/**</DefaultItemExcludes>
 
         <PackageId>Sample.Analyzers</PackageId>
         <Title>Sample Roslyn Analyzers</Title>
@@ -55,6 +56,7 @@
     -->
 
     <Target Name="AddRoslynComponentAssembliesToPackage">
+        <!--
         <ItemGroup>
             <RoslynComponentCodeFixProject Include="@(RoslynComponentTarget->'$(MSBuildProjectDirectory)/../Sample.Analyzers.CodeFixes/Sample.Analyzers.CodeFixes.csproj')">
                 <RoslynFolder>%(RoslynComponentTarget.Identity)</RoslynFolder>
@@ -88,10 +90,40 @@
                  RemoveProperties="TargetFramework">
             <Output TaskParameter="TargetOutputs" ItemName="RoslynComponentBuildOutput" />
         </MSBuild>
+        -->
 
         <ItemGroup>
-            <TfmSpecificPackageFile Include="@(RoslynComponentBuildOutput)"
+            <RoslynComponentPackageBuild Include="@(RoslynComponentTarget->'$(MSBuildProjectFullPath)')">
+                <RoslynFolder>%(RoslynComponentTarget.Identity)</RoslynFolder>
+                <AdditionalProperties>RoslynVersion=%(RoslynComponentTarget.PackageVersion);UseArtifactsOutput=true;ArtifactsPath=$(BaseIntermediateOutputPath)roslyn/%(RoslynComponentTarget.Identity)/;Configuration=$(Configuration)</AdditionalProperties>
+            </RoslynComponentPackageBuild>
+        </ItemGroup>
+
+        <MSBuild Projects="@(RoslynComponentPackageBuild)"
+                 Targets="Restore"
+                 BuildInParallel="true"
+                 RemoveProperties="TargetFramework"
+                 Properties="MSBuildRestoreSessionId=$([System.Guid]::NewGuid())" />
+
+        <MSBuild Projects="@(RoslynComponentPackageBuild)"
+                 Targets="GetRoslynComponentAssemblies"
+                 BuildInParallel="true"
+                 RemoveProperties="TargetFramework">
+            <Output TaskParameter="TargetOutputs" ItemName="RoslynComponentPackageBuildOutput" />
+        </MSBuild>
+
+        <ItemGroup>
+            <TfmSpecificPackageFile Include="@(RoslynComponentPackageBuildOutput)"
                                     PackagePath="analyzers/dotnet/roslyn%(RoslynFolder)/cs/" />
+        </ItemGroup>
+    </Target>
+
+    <Target Name="GetRoslynComponentAssemblies"
+            DependsOnTargets="Build"
+            Returns="@(RoslynComponentAssembly)">
+        <ItemGroup>
+            <RoslynComponentAssembly Include="@(ReferencePath)"
+                                     Condition="'%(ReferencePath.ReferenceSourceTarget)' == 'ProjectReference'" />
         </ItemGroup>
     </Target>
 
