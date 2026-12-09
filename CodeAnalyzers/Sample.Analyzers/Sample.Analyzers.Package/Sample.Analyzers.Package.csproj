@@ -10,40 +10,44 @@
         <DefaultItemExcludes>$(DefaultItemExcludes);bin/**;obj/**</DefaultItemExcludes>
 
         <PackageId>Sample.Analyzers</PackageId>
+        <VersionPrefix>1.3.2</VersionPrefix>
+        <!-- Pass -p:Version=x.y.z to create a release package without the development suffix. -->
+<!--        <VersionSuffix Condition="'$(VersionSuffix)' == ''">dev.$([System.DateTime]::UtcNow.ToString('yyyyMMddHHmmss'))</VersionSuffix>-->
         <Title>Sample Roslyn Analyzers</Title>
         <Authors>Sample</Authors>
         <Description>Roslyn analyzer and code fix components.</Description>
         <PackageTags>roslyn;analyzer;codefix</PackageTags>
-        <!-- <TargetsForTfmSpecificContentInPackage>$(TargetsForTfmSpecificContentInPackage);AddAnalyzerAssembliesToPackage</TargetsForTfmSpecificContentInPackage> -->
+        <!--         <TargetsForTfmSpecificContentInPackage>$(TargetsForTfmSpecificContentInPackage);AddAnalyzerAssembliesToPackage</TargetsForTfmSpecificContentInPackage> -->
         <TargetsForTfmSpecificContentInPackage>$(TargetsForTfmSpecificContentInPackage);AddRoslynComponentAssembliesToPackage</TargetsForTfmSpecificContentInPackage>
     </PropertyGroup>
 
     <ItemGroup>
-        <ProjectReference Include="..\Sample.Analyzers\Sample.Analyzers.csproj" PrivateAssets="all" />
-        <ProjectReference Include="..\Sample.Analyzers.CodeFixes\Sample.Analyzers.CodeFixes.csproj" PrivateAssets="all" />
+        <ProjectReference Include="..\Sample.Analyzers\Sample.Analyzers.csproj" PrivateAssets="all"/>
+        <ProjectReference Include="..\Sample.Analyzers.CodeFixes\Sample.Analyzers.CodeFixes.csproj" PrivateAssets="all"/>
     </ItemGroup>
 
     <ItemGroup>
-        <RoslynComponentTarget Include="4.0" PackageVersion="4.0.1" />
-        <RoslynComponentTarget Include="4.1" PackageVersion="4.1.0" />
-        <RoslynComponentTarget Include="4.2" PackageVersion="4.2.0" />
-        <RoslynComponentTarget Include="4.3" PackageVersion="4.3.1" />
-        <RoslynComponentTarget Include="4.4" PackageVersion="4.4.0" />
-        <RoslynComponentTarget Include="4.5" PackageVersion="4.5.0" />
-        <RoslynComponentTarget Include="4.6" PackageVersion="4.6.0" />
-        <RoslynComponentTarget Include="4.7" PackageVersion="4.7.0" />
-        <RoslynComponentTarget Include="4.8" PackageVersion="4.8.0" />
-        <RoslynComponentTarget Include="4.9" PackageVersion="4.9.2" />
-        <RoslynComponentTarget Include="4.10" PackageVersion="4.10.0" />
-        <RoslynComponentTarget Include="4.11" PackageVersion="4.11.0" />
-        <RoslynComponentTarget Include="4.12" PackageVersion="4.12.0" />
-        <RoslynComponentTarget Include="4.13" PackageVersion="4.13.0" />
-        <RoslynComponentTarget Include="4.14" PackageVersion="4.14.0" />
-        <RoslynComponentTarget Include="5.0" PackageVersion="5.0.0" />
-        <RoslynComponentTarget Include="5.3" PackageVersion="5.3.0" />
-        <RoslynComponentTarget Include="5.6" PackageVersion="5.6.0" />
-        <RoslynComponentTarget Include="5.9" PackageVersion="5.9.0" />
-        <RoslynComponentTarget Include="5.12" PackageVersion="5.12.0" />
+        <!--        https://learn.microsoft.com/en-us/visualstudio/extensibility/roslyn-version-support?view=visualstudio-->
+        <RoslynComponentTarget Include="4.0" PackageVersion="4.0.1" Visible="false"/>
+        <RoslynComponentTarget Include="4.1" PackageVersion="4.1.0" Visible="false"/>
+        <RoslynComponentTarget Include="4.2" PackageVersion="4.2.0" Visible="false"/>
+        <RoslynComponentTarget Include="4.3" PackageVersion="4.3.1" Visible="false"/>
+        <RoslynComponentTarget Include="4.4" PackageVersion="4.4.0" Visible="false"/>
+        <RoslynComponentTarget Include="4.5" PackageVersion="4.5.0" Visible="false"/>
+        <RoslynComponentTarget Include="4.6" PackageVersion="4.6.0" Visible="false"/>
+        <RoslynComponentTarget Include="4.7" PackageVersion="4.7.0" Visible="false"/>
+        <RoslynComponentTarget Include="4.8" PackageVersion="4.8.0" Visible="false"/>
+        <RoslynComponentTarget Include="4.9" PackageVersion="4.9.2" Visible="false"/>
+        <RoslynComponentTarget Include="4.10" PackageVersion="4.10.0" Visible="false"/>
+        <RoslynComponentTarget Include="4.11" PackageVersion="4.11.0" Visible="false"/>
+        <RoslynComponentTarget Include="4.12" PackageVersion="4.12.0" Visible="false"/>
+        <RoslynComponentTarget Include="4.13" PackageVersion="4.13.0" Visible="false"/>
+        <RoslynComponentTarget Include="4.14" PackageVersion="4.14.0" Visible="false"/>
+        <RoslynComponentTarget Include="5.0" PackageVersion="5.0.0" Visible="false"/>
+        <RoslynComponentTarget Include="5.3" PackageVersion="5.3.0" Visible="false"/>
+        <RoslynComponentTarget Include="5.6" PackageVersion="5.6.0" Visible="false"/>
+        <RoslynComponentTarget Include="5.9" PackageVersion="5.9.0" Visible="false"/>
+        <RoslynComponentTarget Include="5.12" PackageVersion="5.12.0" Visible="false"/>
     </ItemGroup>
 
     <!--
@@ -56,42 +60,6 @@
     -->
 
     <Target Name="AddRoslynComponentAssembliesToPackage">
-        <!--
-        <ItemGroup>
-            <RoslynComponentCodeFixProject Include="@(RoslynComponentTarget->'$(MSBuildProjectDirectory)/../Sample.Analyzers.CodeFixes/Sample.Analyzers.CodeFixes.csproj')">
-                <RoslynFolder>%(RoslynComponentTarget.Identity)</RoslynFolder>
-                <AdditionalProperties>RoslynVersion=%(RoslynComponentTarget.PackageVersion);UseArtifactsOutput=true;ArtifactsPath=$(BaseIntermediateOutputPath)roslyn/%(RoslynComponentTarget.Identity)/;Configuration=$(Configuration)</AdditionalProperties>
-            </RoslynComponentCodeFixProject>
-            <RoslynComponentBuildProject Include="@(RoslynComponentTarget->'$(MSBuildProjectDirectory)/../Sample.Analyzers/Sample.Analyzers.csproj')">
-                <RoslynFolder>%(RoslynComponentTarget.Identity)</RoslynFolder>
-                <AdditionalProperties>RoslynVersion=%(RoslynComponentTarget.PackageVersion);UseArtifactsOutput=true;ArtifactsPath=$(BaseIntermediateOutputPath)roslyn/%(RoslynComponentTarget.Identity)/;Configuration=$(Configuration)</AdditionalProperties>
-            </RoslynComponentBuildProject>
-            <RoslynComponentBuildProject Include="@(RoslynComponentTarget->'$(MSBuildProjectDirectory)/../Sample.Analyzers.CodeFixes/Sample.Analyzers.CodeFixes.csproj')">
-                <RoslynFolder>%(RoslynComponentTarget.Identity)</RoslynFolder>
-                <AdditionalProperties>RoslynVersion=%(RoslynComponentTarget.PackageVersion);UseArtifactsOutput=true;ArtifactsPath=$(BaseIntermediateOutputPath)roslyn/%(RoslynComponentTarget.Identity)/;Configuration=$(Configuration)</AdditionalProperties>
-            </RoslynComponentBuildProject>
-        </ItemGroup>
-
-        <MSBuild Projects="@(RoslynComponentCodeFixProject)"
-                 Targets="Restore"
-                 BuildInParallel="true"
-                 RemoveProperties="TargetFramework"
-                 Properties="MSBuildRestoreSessionId=$([System.Guid]::NewGuid())" />
-
-        <MSBuild Projects="@(RoslynComponentBuildProject)"
-                 Targets="Build"
-                 BuildInParallel="true"
-                 RemoveProperties="TargetFramework"
-                 ContinueOnError="false" />
-
-        <MSBuild Projects="@(RoslynComponentBuildProject)"
-                 Targets="GetTargetPath"
-                 BuildInParallel="true"
-                 RemoveProperties="TargetFramework">
-            <Output TaskParameter="TargetOutputs" ItemName="RoslynComponentBuildOutput" />
-        </MSBuild>
-        -->
-
         <ItemGroup>
             <RoslynComponentPackageBuild Include="@(RoslynComponentTarget->'$(MSBuildProjectFullPath)')">
                 <RoslynFolder>%(RoslynComponentTarget.Identity)</RoslynFolder>
@@ -103,18 +71,18 @@
                  Targets="Restore"
                  BuildInParallel="true"
                  RemoveProperties="TargetFramework"
-                 Properties="MSBuildRestoreSessionId=$([System.Guid]::NewGuid())" />
+                 Properties="MSBuildRestoreSessionId=$([System.Guid]::NewGuid())"/>
 
         <MSBuild Projects="@(RoslynComponentPackageBuild)"
                  Targets="GetRoslynComponentAssemblies"
                  BuildInParallel="true"
                  RemoveProperties="TargetFramework">
-            <Output TaskParameter="TargetOutputs" ItemName="RoslynComponentPackageBuildOutput" />
+            <Output TaskParameter="TargetOutputs" ItemName="RoslynComponentPackageBuildOutput"/>
         </MSBuild>
 
         <ItemGroup>
             <TfmSpecificPackageFile Include="@(RoslynComponentPackageBuildOutput)"
-                                    PackagePath="analyzers/dotnet/roslyn%(RoslynFolder)/cs/" />
+                                    PackagePath="analyzers/dotnet/roslyn%(RoslynFolder)/cs/"/>
         </ItemGroup>
     </Target>
 
@@ -123,7 +91,7 @@
             Returns="@(RoslynComponentAssembly)">
         <ItemGroup>
             <RoslynComponentAssembly Include="@(ReferencePath)"
-                                     Condition="'%(ReferencePath.ReferenceSourceTarget)' == 'ProjectReference'" />
+                                     Condition="'%(ReferencePath.ReferenceSourceTarget)' == 'ProjectReference'"/>
         </ItemGroup>
     </Target>
 

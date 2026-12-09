@@ -27,7 +27,7 @@ public class MaybeCodeFixProvider : CodeFixProvider
         ImmutableArray.Create(MaybeSemanticAnalyzer.DiagnosticId);
 
     // If you don't need the 'fix all' behaviour, return null.
-    public override FixAllProvider? GetFixAllProvider() => null;
+    public override FixAllProvider? GetFixAllProvider() => WellKnownFixAllProviders.BatchFixer;
 
     public sealed override async Task RegisterCodeFixesAsync(CodeFixContext context)
     {

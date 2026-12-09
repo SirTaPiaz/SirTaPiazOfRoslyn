@@ -20,6 +20,8 @@
     </ItemGroup>
 
     <ItemGroup>
+<!--        <PackageReference Include="Sample.Analyzers" PrivateAssets="all"/>-->
+        
         <ProjectReference OutputItemType="Analyzer" ReferenceOutputAssembly="false"
                           Include="..\Sample.Analyzers\Sample.Analyzers\Sample.Analyzers.csproj"/>
         <ProjectReference OutputItemType="Analyzer" ReferenceOutputAssembly="false"

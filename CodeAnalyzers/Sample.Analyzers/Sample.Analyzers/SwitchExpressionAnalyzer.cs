@@ -1,5 +1,4 @@
 using System.Collections.Immutable;
-using System.Composition;
 using System.Linq;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
@@ -8,7 +7,7 @@ using Microsoft.CodeAnalysis.Diagnostics;
 
 namespace Sample.Analyzers;
 
-[DiagnosticAnalyzer(LanguageNames.CSharp), Shared]
+[DiagnosticAnalyzer(LanguageNames.CSharp)]
 public class SwitchExpressionAnalyzer : DiagnosticSuppressor
 {
     private const string SuppressorId = "SP8509";
