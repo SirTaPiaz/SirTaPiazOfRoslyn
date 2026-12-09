@@ -3,11 +3,14 @@
         <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
         <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
         <NoWarn>$(NoWarn);NU1507</NoWarn>
+        <RoslynVersion Condition="'$(RoslynVersion)' == ''">5.12.0</RoslynVersion>
     </PropertyGroup>
 
     <ItemGroup>
-        <PackageVersion Include="Microsoft.CodeAnalysis.CSharp" Version="5.12.0" />
-        <PackageVersion Include="Microsoft.CodeAnalysis.CSharp.Workspaces" Version="5.12.0" />
+        <!-- <PackageVersion Include="Microsoft.CodeAnalysis.CSharp" Version="5.12.0" /> -->
+        <!-- <PackageVersion Include="Microsoft.CodeAnalysis.CSharp.Workspaces" Version="5.12.0" /> -->
+        <PackageVersion Include="Microsoft.CodeAnalysis.CSharp" Version="$(RoslynVersion)" />
+        <PackageVersion Include="Microsoft.CodeAnalysis.CSharp.Workspaces" Version="$(RoslynVersion)" />
         <PackageVersion Include="Microsoft.CodeAnalysis.Analyzers" Version="5.12.0" />
         <PackageVersion Include="Microsoft.CodeAnalysis.NetAnalyzers" Version="11.0.101" />
         <PackageVersion Include="System.Composition.AttributedModel" Version="11.0.1" />
