@@ -21,6 +21,7 @@
     <ItemGroup>
         <ProjectReference Include="..\..\Sample.Fx\Sample.Fx.csproj"/>
         <ProjectReference Include="..\Sample.Analyzers\Sample.Analyzers.csproj"/>
+        <ProjectReference Include="..\Sample.Analyzers.CodeFixes\Sample.Analyzers.CodeFixes.csproj"/>
     </ItemGroup>
 
 </Project>

@@ -45,12 +45,6 @@ namespace Sample.Analyzers {
             }
         }
         
-        internal static string SHG001CodeFixTitle {
-            get {
-                return ResourceManager.GetString("SHG001CodeFixTitle", resourceCulture);
-            }
-        }
-        
         internal static string SHG001Description {
             get {
                 return ResourceManager.GetString("SHG001Description", resourceCulture);

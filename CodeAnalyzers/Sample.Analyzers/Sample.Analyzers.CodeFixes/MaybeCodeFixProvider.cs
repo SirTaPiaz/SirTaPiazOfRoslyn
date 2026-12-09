@@ -48,9 +48,9 @@ public class MaybeCodeFixProvider : CodeFixProvider
         // Register a code action that will invoke the fix.
         context.RegisterCodeFix(
             CodeAction.Create(
-                title: string.Format(Resources.SHG001CodeFixTitle, "Maybe.None", "throw"),
+                title: string.Format(CodeFixResources.SHG001CodeFixTitle, "Maybe.None", "throw"),
                 token => ReplaceThrowWithReturnStatement(context.Document, throwStatementSyntax, token),
-                equivalenceKey: nameof(Resources.SHG001CodeFixTitle)),
+                equivalenceKey: nameof(CodeFixResources.SHG001CodeFixTitle)),
             diagnostic
         );
     }

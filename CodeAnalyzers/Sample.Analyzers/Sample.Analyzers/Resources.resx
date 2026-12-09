@@ -23,10 +23,6 @@
             PublicKeyToken=b77a5c561934e089
         </value>
     </resheader>
-    <data name="SHG001CodeFixTitle" xml:space="preserve">
-        <value>Replace '{0}' with '{1}'</value>
-        <comment>The title of the code fix.</comment>
-    </data>
     <data name="SHG001Description" xml:space="preserve">
         <value>It's recommended to return None instead of throw exception.</value>
         <comment>An optional longer localizable description of the diagnostic.</comment>
