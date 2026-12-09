@@ -50,7 +50,7 @@ public sealed class MaybeCodeFixProviderSpec
             TestState =
             {
                 Sources = { code },
-                ReferenceAssemblies = ReferenceAssemblies.Net.Net90,
+                ReferenceAssemblies = TestReferenceAssemblies.Net110,
                 AdditionalReferences =
                 {
                     MetadataReference.CreateFromFile(typeof(None).Assembly.Location),
@@ -105,7 +105,7 @@ public sealed class MaybeCodeFixProviderSpec
             TestState =
             {
                 Sources = { code },
-                ReferenceAssemblies = ReferenceAssemblies.Net.Net90,
+                ReferenceAssemblies = TestReferenceAssemblies.Net110,
                 AdditionalReferences =
                 {
                     MetadataReference.CreateFromFile(typeof(None).Assembly.Location),

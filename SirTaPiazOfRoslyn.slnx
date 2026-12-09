@@ -12,6 +12,7 @@
     <File Path=".gitignore" />
   </Folder>
   <Folder Name="/_root/">
+    <File Path="Directory.Packages.props" />
     <File Path="nuget.config" />
   </Folder>
   <Project Path="BuildingCode\BuildingCode.csproj" Type="Classic C#" />

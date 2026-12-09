@@ -57,7 +57,7 @@ public sealed class SwitchExpressionAnalyzerSpecs
             TestState =
             {
                 Sources = { code },
-                ReferenceAssemblies = ReferenceAssemblies.Net.Net90,
+                ReferenceAssemblies = TestReferenceAssemblies.Net110,
                 AdditionalReferences = { },
             },
             CompilerDiagnostics = CompilerDiagnostics.All,
@@ -114,7 +114,7 @@ public sealed class SwitchExpressionAnalyzerSpecs
             TestState =
             {
                 Sources = { code },
-                ReferenceAssemblies = ReferenceAssemblies.Net.Net90,
+                ReferenceAssemblies = TestReferenceAssemblies.Net110,
                 AdditionalReferences = { },
                 ExpectedDiagnostics = { },
             },
@@ -173,7 +173,7 @@ public sealed class SwitchExpressionAnalyzerSpecs
             TestState =
             {
                 Sources = { code },
-                ReferenceAssemblies = ReferenceAssemblies.Net.Net90,
+                ReferenceAssemblies = TestReferenceAssemblies.Net110,
                 AdditionalReferences = { },
                 ExpectedDiagnostics = { },
             },
@@ -261,7 +261,7 @@ public sealed class SwitchExpressionAnalyzerSpecs
             TestState =
             {
                 Sources = { code },
-                ReferenceAssemblies = ReferenceAssemblies.Net.Net90,
+                ReferenceAssemblies = TestReferenceAssemblies.Net110,
                 AdditionalReferences = { },
             },
             CompilerDiagnostics = CompilerDiagnostics.All,
