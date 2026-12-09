@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>netstandard2.0</TargetFramework>
+        <IsPackable>true</IsPackable>
+        <IncludeBuildOutput>false</IncludeBuildOutput>
+        <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
+        <DevelopmentDependency>true</DevelopmentDependency>
+        <NoWarn>$(NoWarn);NU5128</NoWarn>
+
+        <PackageId>Sample.Analyzers</PackageId>
+        <Title>Sample Roslyn Analyzers</Title>
+        <Authors>Sample</Authors>
+        <Description>Roslyn analyzer and code fix components.</Description>
+        <PackageTags>roslyn;analyzer;codefix</PackageTags>
+        <TargetsForTfmSpecificContentInPackage>$(TargetsForTfmSpecificContentInPackage);AddAnalyzerAssembliesToPackage</TargetsForTfmSpecificContentInPackage>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\Sample.Analyzers\Sample.Analyzers.csproj" PrivateAssets="all" />
+        <ProjectReference Include="..\Sample.Analyzers.CodeFixes\Sample.Analyzers.CodeFixes.csproj" PrivateAssets="all" />
+    </ItemGroup>
+
+    <Target Name="AddAnalyzerAssembliesToPackage">
+        <ItemGroup>
+            <TfmSpecificPackageFile Include="$(MSBuildProjectDirectory)/../Sample.Analyzers/bin/$(Configuration)/netstandard2.0/Sample.Analyzers.dll" PackagePath="analyzers/dotnet/cs/" />
+            <TfmSpecificPackageFile Include="$(MSBuildProjectDirectory)/../Sample.Analyzers.CodeFixes/bin/$(Configuration)/netstandard2.0/Sample.Analyzers.CodeFixes.dll" PackagePath="analyzers/dotnet/cs/" />
+        </ItemGroup>
+    </Target>
+
+</Project>

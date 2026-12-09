@@ -12,6 +12,7 @@
 
         <RootNamespace>Sample.Analyzers</RootNamespace>
         <AssemblyName>Sample.Analyzers</AssemblyName>
+        <PackageId>Sample.Analyzers.Component</PackageId>
     </PropertyGroup>
 
     <PropertyGroup>
