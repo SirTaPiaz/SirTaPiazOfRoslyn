@@ -1,13 +1,24 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
+    <!--
+        Packs the analyzer, code fix and source generator once per RoslynComponentTarget into analyzers/dotnet/roslyn<X.Y>/cs.
+        The .NET SDK (6+) loads only the highest roslyn<X.Y> folder that is <= the compiler running the build.
+        - Analyzer package layout: https://learn.microsoft.com/en-us/nuget/guides/analyzers-conventions
+        - Roslyn-version folders in the SDK: https://github.com/dotnet/sdk/issues/20355 (design), https://github.com/dotnet/sdk/pull/20793 (implementation),
+          https://github.com/dotnet/roslyn/issues/71554 (documentation request)
+        - Pack extension point (TargetsForTfmSpecificContentInPackage, TfmSpecificPackageFile):
+          https://learn.microsoft.com/en-us/nuget/reference/msbuild-targets#advanced-extension-points-to-create-customized-package
+    -->
     <PropertyGroup>
         <TargetFramework>netstandard2.0</TargetFramework>
         <IsPackable>true</IsPackable>
         <IncludeBuildOutput>false</IncludeBuildOutput>
-        <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
-        <DevelopmentDependency>true</DevelopmentDependency>
-        <NoWarn>$(NoWarn);NU5128</NoWarn>
-        <DefaultItemExcludes>$(DefaultItemExcludes);bin/**;obj/**</DefaultItemExcludes>
+        <!-- No DevelopmentDependency or SuppressDependenciesWhenPacking: ConfigGenerator's generated code calls Newtonsoft.Json,
+             bundled into lib/netstandard2.0. DevelopmentDependency makes `dotnet add package` drop compile assets, and suppressing
+             dependencies removes the empty .NETStandard2.0 group, so NU5128 fires. PrivateAssets="all" keeps every reference out of the nuspec.
+             https://github.com/NuGet/Home/wiki/DevelopmentDependency-support-for-PackageReference
+             https://learn.microsoft.com/en-us/nuget/reference/errors-and-warnings/nu5128
+             https://learn.microsoft.com/en-us/nuget/consume-packages/package-references-in-project-files#controlling-dependency-assets -->
 
         <PackageId>Sample.Analyzers</PackageId>
         <VersionPrefix>1.3.2</VersionPrefix>
@@ -15,8 +26,8 @@
 <!--        <VersionSuffix Condition="'$(VersionSuffix)' == ''">dev.$([System.DateTime]::UtcNow.ToString('yyyyMMddHHmmss'))</VersionSuffix>-->
         <Title>Sample Roslyn Analyzers</Title>
         <Authors>Sample</Authors>
-        <Description>Roslyn analyzer and code fix components.</Description>
-        <PackageTags>roslyn;analyzer;codefix</PackageTags>
+        <Description>Roslyn analyzer, code fix and source generator components.</Description>
+        <PackageTags>roslyn;analyzer;codefix;sourcegenerator</PackageTags>
         <!--         <TargetsForTfmSpecificContentInPackage>$(TargetsForTfmSpecificContentInPackage);AddAnalyzerAssembliesToPackage</TargetsForTfmSpecificContentInPackage> -->
         <TargetsForTfmSpecificContentInPackage>$(TargetsForTfmSpecificContentInPackage);AddRoslynComponentAssembliesToPackage</TargetsForTfmSpecificContentInPackage>
     </PropertyGroup>
@@ -24,28 +35,20 @@
     <ItemGroup>
         <ProjectReference Include="..\Sample.Analyzers\Sample.Analyzers.csproj" PrivateAssets="all"/>
         <ProjectReference Include="..\Sample.Analyzers.CodeFixes\Sample.Analyzers.CodeFixes.csproj" PrivateAssets="all"/>
+        <ProjectReference Include="..\..\..\SourceGenerators\ConfigGenerator\ConfigGenerator.csproj" PrivateAssets="all"/>
+        <!-- Runtime dependency of ConfigGenerator's generated code: bundled into lib/netstandard2.0 below, never a nuspec dependency.
+             GeneratePathProperty defines $(PkgNewtonsoft_Json): https://learn.microsoft.com/en-us/nuget/consume-packages/package-references-in-project-files#generatepathproperty -->
+        <PackageReference Include="Newtonsoft.Json" PrivateAssets="all" GeneratePathProperty="true"/>
     </ItemGroup>
 
     <ItemGroup>
         <!--        https://learn.microsoft.com/en-us/visualstudio/extensibility/roslyn-version-support?view=visualstudio-->
-        <RoslynComponentTarget Include="4.0" PackageVersion="4.0.1" Visible="false"/>
-        <RoslynComponentTarget Include="4.1" PackageVersion="4.1.0" Visible="false"/>
-        <RoslynComponentTarget Include="4.2" PackageVersion="4.2.0" Visible="false"/>
-        <RoslynComponentTarget Include="4.3" PackageVersion="4.3.1" Visible="false"/>
-        <RoslynComponentTarget Include="4.4" PackageVersion="4.4.0" Visible="false"/>
-        <RoslynComponentTarget Include="4.5" PackageVersion="4.5.0" Visible="false"/>
-        <RoslynComponentTarget Include="4.6" PackageVersion="4.6.0" Visible="false"/>
-        <RoslynComponentTarget Include="4.7" PackageVersion="4.7.0" Visible="false"/>
+        <!-- The compilers of the .NET 8, 9, 10 and 11 SDKs (x.0.1xx bands), plus 5.9 for ROSLYN_5_9_OR_GREATER (Directory.Build.targets).
+             Compilers older than 4.8 load nothing from this package.
+             Roslyn version to C#/Visual Studio/.NET mapping: https://github.com/dotnet/roslyn/blob/main/docs/wiki/NuGet-packages.md#versioning -->
         <RoslynComponentTarget Include="4.8" PackageVersion="4.8.0" Visible="false"/>
-        <RoslynComponentTarget Include="4.9" PackageVersion="4.9.2" Visible="false"/>
-        <RoslynComponentTarget Include="4.10" PackageVersion="4.10.0" Visible="false"/>
-        <RoslynComponentTarget Include="4.11" PackageVersion="4.11.0" Visible="false"/>
         <RoslynComponentTarget Include="4.12" PackageVersion="4.12.0" Visible="false"/>
-        <RoslynComponentTarget Include="4.13" PackageVersion="4.13.0" Visible="false"/>
-        <RoslynComponentTarget Include="4.14" PackageVersion="4.14.0" Visible="false"/>
         <RoslynComponentTarget Include="5.0" PackageVersion="5.0.0" Visible="false"/>
-        <RoslynComponentTarget Include="5.3" PackageVersion="5.3.0" Visible="false"/>
-        <RoslynComponentTarget Include="5.6" PackageVersion="5.6.0" Visible="false"/>
         <RoslynComponentTarget Include="5.9" PackageVersion="5.9.0" Visible="false"/>
         <RoslynComponentTarget Include="5.12" PackageVersion="5.12.0" Visible="false"/>
     </ItemGroup>
@@ -59,11 +62,21 @@
     </Target>
     -->
 
+    <!--
+        Builds this project once per RoslynComponentTarget; the global properties flow into every ProjectReference.
+        - Item transform + metadata batching (one item per version): https://learn.microsoft.com/en-us/visualstudio/msbuild/msbuild-batching
+        - AdditionalProperties metadata (added on top of the MSBuild task's Properties):
+          https://learn.microsoft.com/en-us/visualstudio/msbuild/msbuild-task#additionalproperties-metadata
+        - Restore needs its own evaluation (MSBuildRestoreSessionId) so the build sees the restored nuget.g.props:
+          https://learn.microsoft.com/en-us/nuget/reference/msbuild-targets#restoring-and-building-with-one-msbuild-command
+        - Per-version ArtifactsPath keeps each version's obj (restore output) and bin apart:
+          https://learn.microsoft.com/en-us/dotnet/core/sdk/artifacts-output
+    -->
     <Target Name="AddRoslynComponentAssembliesToPackage">
         <ItemGroup>
             <RoslynComponentPackageBuild Include="@(RoslynComponentTarget->'$(MSBuildProjectFullPath)')">
                 <RoslynFolder>%(RoslynComponentTarget.Identity)</RoslynFolder>
-                <AdditionalProperties>RoslynVersion=%(RoslynComponentTarget.PackageVersion);UseArtifactsOutput=true;ArtifactsPath=$(BaseIntermediateOutputPath)roslyn/%(RoslynComponentTarget.Identity)/;Configuration=$(Configuration)</AdditionalProperties>
+                <AdditionalProperties>RoslynVersion=%(RoslynComponentTarget.PackageVersion);ArtifactsPath=$(ArtifactsPath)/roslyn/%(RoslynComponentTarget.Identity);Configuration=$(Configuration)</AdditionalProperties>
             </RoslynComponentPackageBuild>
         </ItemGroup>
 
@@ -83,9 +96,14 @@
         <ItemGroup>
             <TfmSpecificPackageFile Include="@(RoslynComponentPackageBuildOutput)"
                                     PackagePath="analyzers/dotnet/roslyn%(RoslynFolder)/cs/"/>
+            <TfmSpecificPackageFile Include="$(PkgNewtonsoft_Json)/lib/netstandard2.0/Newtonsoft.Json.dll"
+                                    PackagePath="lib/netstandard2.0/"/>
         </ItemGroup>
     </Target>
 
+    <!-- ReferencePath items that came from ProjectReferences: what each component's Build returned (TargetPathWithTargetPlatformMoniker),
+         including ConfigGenerator's GetDependencyTargetPaths (YamlDotNet.dll).
+         https://github.com/dotnet/msbuild/blob/main/documentation/ProjectReference-Protocol.md -->
     <Target Name="GetRoslynComponentAssemblies"
             DependsOnTargets="Build"
             Returns="@(RoslynComponentAssembly)">

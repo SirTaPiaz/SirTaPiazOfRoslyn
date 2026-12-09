@@ -70,6 +70,19 @@ public class SwitchExpressionAnalyzer : DiagnosticSuppressor
         if (identifierSemanticModel.Type is { IsAbstract: false })
             return true;
 
+#if ROSLYN_5_9_OR_GREATER
+        // C# 15 closed hierarchies: the compiler knows every subtype of a closed type and checks exhaustiveness itself,
+        // so a CS8509 it still reports is a real gap and must stay visible.
+        // Feature spec: https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/proposals/csharp-15.0/closed-hierarchies
+        // Tutorial: https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/tutorials/closed-hierarchies
+        // API reference: https://learn.microsoft.com/en-us/dotnet/api/microsoft.codeanalysis.itypesymbol.isclosed
+        // Experimental in 5.9 (RSEXPERIMENTAL006): https://github.com/dotnet/roslyn/issues/83717
+#pragma warning disable RSEXPERIMENTAL006 // ITypeSymbol.IsClosed is experimental in Microsoft.CodeAnalysis 5.9, stable in 5.12
+        if (identifierSemanticModel.Type.IsClosed)
+            return true;
+#pragma warning restore RSEXPERIMENTAL006
+#endif
+
         if (ValidateSwitchExpressionsArms(context, identifierSemanticModel, switchExpressionArms, semanticModel))
             return true;
         return false;

@@ -1,0 +1,3 @@
+ClassName: MyBlogClient
+BaseUrl: "https://shahab-the-guy.dev"
+SettingsFile: settings.json

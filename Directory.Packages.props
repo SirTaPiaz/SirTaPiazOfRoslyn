@@ -10,6 +10,8 @@
         <PackageVersion Include="Microsoft.CodeAnalysis.CSharp" Version="$(RoslynVersion)" />
         <PackageVersion Include="Microsoft.CodeAnalysis.CSharp.Workspaces" Version="$(RoslynVersion)" />
         <PackageVersion Include="Microsoft.CodeAnalysis.Analyzers" Version="5.12.0" />
+        <PackageVersion Include="YamlDotNet" Version="18.1.1" />
+        <PackageVersion Include="Newtonsoft.Json" Version="13.0.4" />
         <PackageVersion Include="Microsoft.CodeAnalysis.NetAnalyzers" Version="11.0.101" />
         <PackageVersion Include="Microsoft.CodeAnalysis.CSharp.Analyzer.Testing" Version="1.1.4" />
         <PackageVersion Include="Microsoft.CodeAnalysis.CSharp.CodeFix.Testing" Version="1.1.4" />
@@ -18,7 +20,13 @@
         <PackageVersion Include="xunit" Version="2.9.3" />
         <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.2" />
         <PackageVersion Include="coverlet.collector" Version="10.1.1" />
-        <PackageVersion Include="System.Security.Cryptography.Pkcs" Version="11.0.1" />
+        <!-- Transitive pin (testing libraries -> NuGet.Packaging -> System.Security.Cryptography.Pkcs) against vulnerable 9.0.x/10.0.x:
+             https://github.com/advisories/GHSA-846f-f764-76mx, https://github.com/advisories/GHSA-2fmv-rv2c-59x7
+             11.x supports only net10.0+; 10.0.13+ is the patched line that still supports net8.0 and net9.0.
+             https://learn.microsoft.com/en-us/nuget/consume-packages/central-package-management#transitive-pinning
+             https://learn.microsoft.com/en-us/nuget/consume-packages/central-package-management#using-different-versions-for-different-target-frameworks -->
+        <PackageVersion Include="System.Security.Cryptography.Pkcs" Version="11.0.1" Condition="'$(TargetFramework)' != 'net8.0' and '$(TargetFramework)' != 'net9.0'" />
+        <PackageVersion Include="System.Security.Cryptography.Pkcs" Version="10.0.16" Condition="'$(TargetFramework)' == 'net8.0' or '$(TargetFramework)' == 'net9.0'" />
     </ItemGroup>
     
     <ItemGroup>

@@ -270,5 +270,48 @@ public sealed class SwitchExpressionAnalyzerSpecs
 
         await testAnalyzer.RunAsync();
     }
+
+    [Fact]
+    public async Task When_closed_hierarchy_subtype_is_not_handled_Then_ReportDiagnostic()
+    {
+        // Circle also implements IRound, so the suppressor's syntax scan (one base type per record) misses it and takes Square
+        // for the only subtype. Shape is a C# 15 closed type: the compiler knows both subtypes, so its CS8509 must stay.
+        const string code = """
+                            namespace Sample.Console;
+
+                            internal interface IRound { }
+
+                            internal closed record Shape;
+
+                            internal sealed record Circle(double Radius) : Shape, IRound;
+
+                            internal sealed record Square(double Side) : Shape;
+
+                            internal static class Geometry
+                            {
+                                internal static double Area(Shape shape) => shape {|#0:switch|}
+                                {
+                                    Square square => square.Side * square.Side,
+                                };
+                            }
+                            """;
+
+        var expectedDiagnostic = new DiagnosticResult("CS8509", DiagnosticSeverity.Warning)
+            .WithLocation(0)
+            .WithIsSuppressed(false);
+
+        var testAnalyzer = new CSharpAnalyzerTest<SwitchExpressionAnalyzer, DefaultVerifier>()
+        {
+            TestState =
+            {
+                Sources = { code },
+                ReferenceAssemblies = TestReferenceAssemblies.Net110,
+            },
+            CompilerDiagnostics = CompilerDiagnostics.All,
+            ExpectedDiagnostics = { expectedDiagnostic },
+        };
+
+        await testAnalyzer.RunAsync();
+    }
     
 }

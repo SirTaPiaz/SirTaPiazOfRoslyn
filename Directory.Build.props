@@ -1,0 +1,9 @@
+<Project>
+    <PropertyGroup>
+        <!-- Every project's output under one root: artifacts/bin/<Project>/<config>/ and artifacts/obj/<Project>/.
+             Sample.Analyzers.Package builds its per-Roslyn-version copies under artifacts/roslyn/<X.Y>/.
+             https://learn.microsoft.com/en-us/dotnet/core/sdk/artifacts-output -->
+        <UseArtifactsOutput>true</UseArtifactsOutput>
+        <ArtifactsPath>$(MSBuildThisFileDirectory)artifacts</ArtifactsPath>
+    </PropertyGroup>
+</Project>
