@@ -1,0 +1,9 @@
+<Project>
+    <!-- Roslyn components compile against Microsoft.CodeAnalysis $(RoslynVersion): the Directory.Packages.props default for in-repo
+         builds, overridden by Sample.Analyzers.Package once per analyzers/dotnet/roslyn<X.Y> folder.
+         One constant per version that code #if's on; each needs a RoslynComponentTarget at that version so a folder is built with it.
+         VersionGreaterThanOrEquals: https://learn.microsoft.com/en-us/visualstudio/msbuild/property-functions#msbuild-version-comparison-functions -->
+    <PropertyGroup Condition="'$(IsRoslynComponent)' == 'true'">
+        <DefineConstants Condition="$([MSBuild]::VersionGreaterThanOrEquals('$(RoslynVersion)', '5.9'))">$(DefineConstants);ROSLYN_5_9_OR_GREATER</DefineConstants>
+    </PropertyGroup>
+</Project>

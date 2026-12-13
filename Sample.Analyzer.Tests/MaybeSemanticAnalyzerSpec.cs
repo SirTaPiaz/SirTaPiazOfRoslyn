@@ -37,7 +37,7 @@ public class MaybeSemanticAnalyzerSpec
                 {
                     MetadataReference.CreateFromFile(typeof(None).Assembly.Location)
                 },
-                ReferenceAssemblies = ReferenceAssemblies.Net.Net90
+                ReferenceAssemblies = TestReferenceAssemblies.Net110
             },
             ExpectedDiagnostics =
             {
@@ -73,7 +73,7 @@ public class MaybeSemanticAnalyzerSpec
                 {
                     MetadataReference.CreateFromFile(typeof(None).Assembly.Location)
                 },
-                ReferenceAssemblies = ReferenceAssemblies.Net.Net90
+                ReferenceAssemblies = TestReferenceAssemblies.Net110
             }
         };
 

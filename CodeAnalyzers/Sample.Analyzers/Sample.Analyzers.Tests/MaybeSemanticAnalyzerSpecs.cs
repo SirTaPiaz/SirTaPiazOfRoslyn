@@ -34,7 +34,7 @@ public sealed class MaybeSemanticAnalyzerSpecs
             TestState =
             {
                 Sources = { code },
-                ReferenceAssemblies = ReferenceAssemblies.Net.Net90,
+                ReferenceAssemblies = TestReferenceAssemblies.Net110,
                 AdditionalReferences = { MetadataReference.CreateFromFile(typeof(None).Assembly.Location) },
             },
             ExpectedDiagnostics = { expectedDiagnostic }
@@ -65,7 +65,7 @@ public sealed class MaybeSemanticAnalyzerSpecs
             TestState =
             {
                 Sources = { code },
-                ReferenceAssemblies = ReferenceAssemblies.Net.Net90,
+                ReferenceAssemblies = TestReferenceAssemblies.Net110,
                 AdditionalReferences = { MetadataReference.CreateFromFile(typeof(None).Assembly.Location) },
             },
         };

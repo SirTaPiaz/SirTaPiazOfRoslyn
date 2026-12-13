@@ -2,8 +2,14 @@
   <Folder Name="/CodeAnalyzers/">
     <Project Path="CodeAnalyzers\Sample.Analyzers\Sample.Analyzers.Tests\Sample.Analyzers.Tests.csproj" Type="Classic C#" />
     <Project Path="CodeAnalyzers\Sample.Analyzers\Sample.Analyzers\Sample.Analyzers.csproj" Type="Classic C#" />
+    <Project Path="CodeAnalyzers\Sample.Analyzers\Sample.Analyzers.CodeFixes\Sample.Analyzers.CodeFixes.csproj" Type="Classic C#" />
+    <Project Path="CodeAnalyzers\Sample.Analyzers\Sample.Analyzers.Package\Sample.Analyzers.Package.csproj" Type="Classic C#" />
     <Project Path="CodeAnalyzers\Sample.Console\Sample.Console.csproj" Type="Classic C#" />
     <Project Path="CodeAnalyzers\Sample.Fx\Sample.Fx.csproj" Type="Classic C#" />
+  </Folder>
+  <Folder Name="/SourceGenerators/">
+    <Project Path="SourceGenerators\ConfigGenerator\ConfigGenerator.csproj" Type="Classic C#" />
+    <Project Path="SourceGenerators\ConfigGenerator.Console\ConfigGenerator.Console.csproj" Type="Classic C#" />
   </Folder>
   <Folder Name="/SolutionFolder/">
     <File Path="LICENSE" />
@@ -11,6 +17,8 @@
     <File Path=".gitignore" />
   </Folder>
   <Folder Name="/_root/">
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Packages.props" />
     <File Path="nuget.config" />
   </Folder>
   <Project Path="BuildingCode\BuildingCode.csproj" Type="Classic C#" />
