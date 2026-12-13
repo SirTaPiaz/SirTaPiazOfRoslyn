@@ -21,7 +21,7 @@
              https://learn.microsoft.com/en-us/nuget/consume-packages/package-references-in-project-files#controlling-dependency-assets -->
 
         <PackageId>Sample.Analyzers</PackageId>
-        <VersionPrefix>1.3.2</VersionPrefix>
+        <VersionPrefix>1.3.4</VersionPrefix>
         <!-- Pass -p:Version=x.y.z to create a release package without the development suffix. -->
 <!--        <VersionSuffix Condition="'$(VersionSuffix)' == ''">dev.$([System.DateTime]::UtcNow.ToString('yyyyMMddHHmmss'))</VersionSuffix>-->
         <Title>Sample Roslyn Analyzers</Title>
@@ -36,9 +36,6 @@
         <ProjectReference Include="..\Sample.Analyzers\Sample.Analyzers.csproj" PrivateAssets="all"/>
         <ProjectReference Include="..\Sample.Analyzers.CodeFixes\Sample.Analyzers.CodeFixes.csproj" PrivateAssets="all"/>
         <ProjectReference Include="..\..\..\SourceGenerators\ConfigGenerator\ConfigGenerator.csproj" PrivateAssets="all"/>
-        <!-- Runtime dependency of ConfigGenerator's generated code: bundled into lib/netstandard2.0 below, never a nuspec dependency.
-             GeneratePathProperty defines $(PkgNewtonsoft_Json): https://learn.microsoft.com/en-us/nuget/consume-packages/package-references-in-project-files#generatepathproperty -->
-        <PackageReference Include="Newtonsoft.Json" PrivateAssets="all" GeneratePathProperty="true"/>
     </ItemGroup>
 
     <ItemGroup>
@@ -93,10 +90,15 @@
             <Output TaskParameter="TargetOutputs" ItemName="RoslynComponentPackageBuildOutput"/>
         </MSBuild>
 
+        <!-- Runtime dependencies of generated code (GeneratedCodeDependency, e.g. Newtonsoft.Json from ConfigGenerator) are bundled
+             once into lib/netstandard2.0, never a nuspec dependency; everything else goes into the analyzer folders.
+             WithMetadataValue() filters, Distinct() dedupes the copy returned per Roslyn version: https://learn.microsoft.com/en-us/visualstudio/msbuild/item-functions#intrinsic-item-functions
+             Filtering by metadata in conditions (batching): https://learn.microsoft.com/en-us/visualstudio/msbuild/item-metadata-in-task-batching -->
         <ItemGroup>
             <TfmSpecificPackageFile Include="@(RoslynComponentPackageBuildOutput)"
+                                    Condition="'%(RoslynComponentPackageBuildOutput.GeneratedCodeDependency)' != 'true'"
                                     PackagePath="analyzers/dotnet/roslyn%(RoslynFolder)/cs/"/>
-            <TfmSpecificPackageFile Include="$(PkgNewtonsoft_Json)/lib/netstandard2.0/Newtonsoft.Json.dll"
+            <TfmSpecificPackageFile Include="@(RoslynComponentPackageBuildOutput->WithMetadataValue('GeneratedCodeDependency', 'true')->Distinct())"
                                     PackagePath="lib/netstandard2.0/"/>
         </ItemGroup>
     </Target>
