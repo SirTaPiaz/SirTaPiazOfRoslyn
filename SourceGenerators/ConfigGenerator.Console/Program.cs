@@ -1,2 +1,2 @@
-Console.WriteLine($"Fetching from {MyBlogClient.BaseUrl}");
-Console.WriteLine(await MyBlogClient.FetchAsync());
+Console.WriteLine($"Fetching from {ShahabBlogClient.BaseUrl}");
+Console.WriteLine(await ShahabBlogClient.FetchAsync());

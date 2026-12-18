@@ -17,21 +17,16 @@
         <PackageReference Include="Microsoft.CodeAnalysis.CSharp" PrivateAssets="all"/>
         <PackageReference Include="Microsoft.CodeAnalysis.Analyzers" PrivateAssets="all"/>
         <PackageReference Include="YamlDotNet" PrivateAssets="all" GeneratePathProperty="true"/>
-        <!-- Runtime dependency of the generated code, not of the generator: restored only to define $(PkgNewtonsoft_Json).
-             GeneratePathProperty: https://learn.microsoft.com/en-us/nuget/consume-packages/package-references-in-project-files#generatepathproperty
-             ExcludeAssets/PrivateAssets: https://learn.microsoft.com/en-us/nuget/consume-packages/package-references-in-project-files#controlling-dependency-assets -->
+
         <PackageReference Include="Newtonsoft.Json" PrivateAssets="all" ExcludeAssets="all" GeneratePathProperty="true"/>
     </ItemGroup>
 
-    <!-- Returns YamlDotNet.dll next to ConfigGenerator.dll from GetTargetPath and Build, so it flows to in-repo consumers
-         (ProjectReference OutputItemType="Analyzer") and into every analyzers/dotnet/roslyn<X.Y>/cs folder of the package.
-         https://github.com/dotnet/roslyn/blob/main/docs/features/incremental-generators.cookbook.md#use-functionality-from-nuget-packages -->
+
     <Target Name="GetDependencyTargetPaths">
         <ItemGroup>
             <TargetPathWithTargetPlatformMoniker Include="$(PKGYamlDotNet)\lib\netstandard2.0\YamlDotNet.dll"
-                                                 IncludeRuntimeDependency="false"/>
-            <!-- GeneratedCodeDependency (custom item metadata) tells Sample.Analyzers.Package to pack it into lib/netstandard2.0,
-                 not the analyzer folders: https://learn.microsoft.com/en-us/visualstudio/msbuild/msbuild-items#item-metadata -->
+                                                 IncludeRuntimeDependency="false"
+                                                 />
             <TargetPathWithTargetPlatformMoniker Include="$(PkgNewtonsoft_Json)\lib\netstandard2.0\Newtonsoft.Json.dll"
                                                  IncludeRuntimeDependency="false"
                                                  GeneratedCodeDependency="true"/>
